@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABLES</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6ff;
+            color: #2e003e;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7c3aed;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #7c3aed;
+            color: #ffffff;
+        }
+
+        thead th {
+            padding: 16px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tbody td {
+            padding: 14px 16px;
+            font-size: 15px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f3e8ff;
+        }
+
+        tbody tr:hover {
+            background-color: #e1d8ff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1> RECORD OF EMPLOYES BASED ON POST </h1>
+
+    <table>
+        <!-- table header  -->
+        <thead>
+            <tr>
+                <th>name</th>
+                <th>role</th>
+                <th>salary</th>
+            </tr>
+        </thead>
+
+
+        <!-- table body  -->
+        <tbody>
+            <tr>
+                <td>sumit</td>
+                <td>software engineer</td>
+                <td>50000</td>
+            </tr>
+
+            <tr>
+                <td>riya</td>
+                <td>data scientist</td>
+                <td>55000</td>
+            </tr>
+
+            <tr>
+                <td>rohan</td>
+                <td>data analyst</td>
+                <td>58000</td>
+            </tr>
+
+            <tr>
+                <td>aditya</td>
+                <td>python developer</td>
+                <td>70000</td>
+            </tr>
+
+            <tr>
+                <td>tiya</td>
+                <td>java developer</td>
+                <td>80000</td>
+            </tr>
+
+            <tr>
+                <td>nandini</td>
+                <td>UI/UX developer</td>
+                <td>99000</td>
+            </tr>
+
+            <tr>
+                <td>naitik</td>
+                <td>ai engineer</td>
+                <td>100000</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LISTS</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #fdf6e3;
+            /* light tea-like background */
+            color: #3e3e3e;
+            padding: 40px;
+        }
+
+        /* Main Heading */
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #6b4f2d;
+            /* strong tea color */
+        }
+
+        /* Section Headings */
+        h2 {
+            color: #8b5e3c;
+            /* earthy tone */
+            margin-top: 40px;
+            margin-bottom: 16px;
+            border-left: 6px solid #c19a6b;
+            padding-left: 12px;
+            font-size: 24px;
+        }
+
+        /* Ordered & Unordered List Styles */
+        ol,
+        ul {
+            margin-left: 40px;
+            margin-bottom: 30px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        /* Ordered List Style */
+        ol li::marker {
+            color: #a0522d;
+            /* sienna marker */
+            font-weight: bold;
+        }
+
+        /* Unordered List Style */
+        ul li::before {
+            content: '🍃';
+            margin-right: 8px;
+        }
+
+        /* Definition List Styling */
+        dl {
+            margin-left: 30px;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        dt {
+            font-weight: bold;
+            color: #5c3a21;
+            margin-top: 12px;
+        }
+
+        dd {
+            margin-left: 20px;
+            margin-bottom: 8px;
+            color: #4a4a4a;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #d8cfc4;
+            margin: 12px 0;
+        }
+
+        /* Optional: Add a gentle shadow box to content */
+        body>* {
+            max-width: 800px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1> THE LISTS IN HTML </h1>
+
+    <!-- ordered list -->
+    <h2> steps to make tea</h2>
+
+    <ol>
+        <li> take a pan and add a one cup of water in it</li>
+        <li> on the gas and boil the water</li>
+        <li> add 1ts of tealeaves and 2ts of sugar</li>
+        <li> add a one cup of milk</li>
+        <li> boil it for a while</li>
+        <li> then serve this who wants</li>
+    </ol>
+
+    <!--  unordered list -->
+    <h2> list 0f items of making tea </h2>
+    <ul>
+        <li> milk</li>
+        <li> tea leaves</li>
+        <li> sugar</li>
+        <li> water</li>
+        <li> ginger</li>
+    </ul>
+
+    <!-- definition list -->
+    <h2> colors of a obects</h2>
+    <dl>
+        <dt> sun</dt>
+        <dd> the color of sun is yellow </dd>
+        <hr>
+
+        <dt> cloud</dt>
+        <dd> the color of cloud is white </dd>
+        <hr>
+
+        <dt> chocolate</dt>
+        <dd> the color of chocolate is brown </dd>
+        <hr>
+
+        <dt> toungue</dt>
+        <dd> the color of tongue is pink </dd>
+        <hr>
+
+        <dt> leaf</dt>
+        <dd> the color of leaf of is green </dd>
+        <hr>
+    </dl>
+</body>
+
+</html>
