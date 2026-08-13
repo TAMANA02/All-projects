@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gilroy';
+}
+
+hmtl ,body {
+    height: 100%;
+    font-weight: 100%;
+}
+#main{
+    
+    height: 100%;
+    width: 100%;
+    background-color: white;
+}
+#nav{
+    height: 50px;
+    width: 100%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 0 30px;
+}
+#nav h4 {
+    font-size: 20px;
+    font-weight: 600;
+}
+#nav i{
+    background-color: black;
+    color: white;
+    font-size: 20px;
+    padding: 8px;
+    font-weight: 500;
+    border-radius: 50%;
+}
+#center{
+   
+    width:100%;
+    padding: 40px 80px;
+}
+#center h1{
+    padding: 0 10px;
+    font-size: 4.1vw;
+    
+    font-weight: 300;
+   line-height: 4.4vw;
+}
+#center-in {
+    
+    height: 2%;
+    width: 100%;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+#center-in p{
+    font-size: 1.15vw;
+    font-weight: 500;
+    line-height: 1.9vw;
+    
+}
+#right{
+    width: 20%;
+    
+}
+.elem{
+    padding: 15px 0;
+    border-top: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.elem i{
+    font-size: 25px;
+    font-weight: 500;
+    opacity: 0;
+}
+.elem a{
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 20px;
+}
+.elem:hover i{
+     opacity: 1;
+}
+.elem:hover a{
+    text-decoration: underline;
+}
+.ground{
+    height: 400px;
+    width: 100%;
+    background-image: url(https://images.unsplash.com/photo-1666446100153-1a6857b53d60?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    background-size: cover;
+    background-position: 0 70%;
+}
+@media (max-width:600px){
+     #nav{
+    height: 90px;
+    gap: 23px;
+    padding: 0 30px;
+}
+#nav h4 {
+    font-size: 16px;
+    font-weight: 500;
+}
+#nav i{
+   
+    font-size: 16px;
+    padding: 7px;
+    font-weight: 500;
+  
+}
+#center{
+   
+    width:100%;
+    padding: 30px 20px;
+}
+#center h1{
+    padding: 0 10px;
+    font-size: 11vw;
+    font-weight: 300;
+   line-height: 10vw;
+}
+#center-in {
+    
+    height: 2%;
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+#center-in p{
+    font-size: 4vw;
+    font-weight: 200;
+    line-height: 5vw;
+    margin-top: 18px;
+    gap: 30px;
+}
+#right{
+    width: 100%;
+    
+}
+.elem{
+    margin-top: 18px;
+    padding: 10px 0;
+    border-top: 1.5px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.elem i{
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 1;
+}
+.elem a{
+    color: #303030;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12px;
+}
+.ground{
+    width: 100%;
+    background-image: url(https://images.unsplash.com/photo-1666446100153-1a6857b53d60?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    background-size: cover;
+    background-position: 0 35%;
+}
+}
+
