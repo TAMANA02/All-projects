@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Customize - MS Trading</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:20px; color:#222; }
+  .container { display:flex; gap:20px; flex-wrap:wrap; }
+  .preview, .form { flex:1 1 420px; min-width:300px; }
+  .canvas-wrap { background:#f7f7f7; padding:10px; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+  #shoeCanvas { width:100%; max-width:480px; border-radius:6px; background:#fff; display:block; }
+  .controls { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  label { display:block; margin-top:10px; font-weight:600; }
+  input[type="file"]{ padding:6px; }
+  input, select, textarea { width:100%; padding:8px; margin-top:6px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px; }
+  button { padding:10px 16px; border:0; background:#007bff; color:white; border-radius:6px; cursor:pointer; }
+  button:disabled{ background:#a3c0ff; cursor:default; }
+  .thumb { width:60px; height:60px; object-fit:cover; border-radius:4px; border:1px solid #ddd; }
+  .small { font-size:0.9rem; color:#555; }
+  .error { color:#b00020; font-weight:600; }
+</style>
+</head>
+<body>
+<h1>Customize Your Shoe</h1>
+<p class="small">Upload your design/sketch and see it applied on the sample shoe. Adjust scale/position, choose size and material, then place your order.</p>
+
+<div class="container">
+  <div class="preview">
+    <div class="canvas-wrap">
+      <canvas id="shoeCanvas" width="800" height="500" aria-label="Shoe design preview"></canvas>
+    </div>
+
+    <div class="controls">
+      <div>
+        <label>Scale</label>
+        <input id="scale" type="range" min="0.2" max="2" step="0.01" value="1" />
+      </div>
+      <div>
+        <label>Move X</label>
+        <input id="moveX" type="range" min="-300" max="300" step="1" value="0" />
+      </div>
+      <div>
+        <label>Move Y</label>
+        <input id="moveY" type="range" min="-200" max="200" step="1" value="0" />
+      </div>
+      <div>
+        <label>Opacity</label>
+        <input id="opacity" type="range" min="0.1" max="1" step="0.01" value="0.95" />
+      </div>
+    </div>
+    <p class="small">Tip: Use a design with distinct shape (PNG with transparent background works best).</p>
+  </div>
+
+  <div class="form">
+    <label for="file">Upload Design (PNG/JPG, max 3MB)</label>
+    <input id="file" type="file" accept="image/png, image/jpeg" />
+
+    <div id="thumbPreview" style="margin-top:8px;"></div>
+    <div id="err" class="error"></div>
+
+    <label>Your Name</label>
+    <input id="name" type="text" placeholder="Full name" required />
+
+    <label>Phone</label>
+    <input id="phone" type="tel" placeholder="Mobile number" required />
+
+    <label>Email</label>
+    <input id="email" type="email" placeholder="you@mail.com" />
+
+    <label>Size</label>
+    <select id="size">
+      <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+      <option value="9">9</option><option value="10">10</option>
+    </select>
+
+    <label>Color</label>
+    <select id="color">
+      <option>Black</option><option>White</option><option>Red</option><option>Blue</option>
+    </select>
+
+    <label>Material</label>
+    <select id="material">
+      <option>Leather</option><option>Canvas</option><option>Synthetic</option>
+    </select>
+
+    <label>Quantity</label>
+    <input id="qty" type="number" min="1" value="1" />
+
+    <label>Additional Notes</label>
+    <textarea id="notes" rows="3" placeholder="Any special instructions"></textarea>
+
+    <label><input id="terms" type="checkbox" /> I agree to the terms & conditions</label>
+
+    <div style="margin-top:10px;">
+      <button id="submitBtn" disabled>Place Order</button>
+    </div>
+
+    <div id="status" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<script>
+/* Simple preview + canvas composite + file upload demo */
+
+// Elements
+const fileInput = document.getElementById('file');
+const errEl = document.getElementById('err');
+const thumbPreview = document.getElementById('thumbPreview');
+const canvas = document.getElementById('shoeCanvas');
+const ctx = canvas.getContext('2d');
+const scaleEl = document.getElementById('scale');
+const moveXEl = document.getElementById('moveX');
+const moveYEl = document.getElementById('moveY');
+const opacityEl = document.getElementById('opacity');
+const submitBtn = document.getElementById('submitBtn');
+const terms = document.getElementById('terms');
+const status = document.getElementById('status');
+
+let userImg = new Image();
+let shoeImg = new Image();
+let userImgLoaded = false;
+let shoeLoaded = false;
+let userFile = null;
+
+// Load a sample shoe base image (local path or remote). Replace with your own image path.
+shoeImg.src = 'data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">\
+<rect width="100%" height="100%" fill="#fff"/>\
+<g transform="translate(150,80) scale(1)">\
+<path d="M10 200 Q 100 40 380 80 Q 520 100 680 220 Q 700 260 670 270 Q 600 290 500 250 Q 340 210 220 220 Q120 225 50 210 Z" fill="#ddd" stroke="#bbb" stroke-width="2"/>\
+</g></svg>';
+shoeImg.onload = () => { shoeLoaded = true; draw(); };
+
+function setStatus(msg, isError=false) {
+  status.innerText = msg;
+  status.style.color = isError ? '#b00020' : '#006600';
+}
+
+// draw function: draw shoe and overlay user image transformed by controls
+function draw() {
+  // clear canvas
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // draw base shoe centered
+  if (shoeLoaded) {
+    ctx.drawImage(shoeImg, 0, 0, canvas.width, canvas.height);
+  } else {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  }
+  if (userImgLoaded) {
+    const scale = parseFloat(scaleEl.value);
+    const ox = parseFloat(moveXEl.value);
+    const oy = parseFloat(moveYEl.value);
+    const opacity = parseFloat(opacityEl.value);
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    // choose where to draw: center-ish area — you can adjust offsets
+    const baseW = userImg.width * scale;
+    const baseH = userImg.height * scale;
+    const x = canvas.width/2 - baseW/2 + ox;
+    const y = canvas.height/2 - baseH/2 + oy;
+    ctx.drawImage(userImg, x, y, baseW, baseH);
+    ctx.restore();
+  }
+}
+
+// file validation
+fileInput.addEventListener('change', event => {
+  errEl.innerText = '';
+  const f = event.target.files[0];
+  if (!f) return;
+  if (!['image/png','image/jpeg'].includes(f.type)) {
+    errEl.innerText = 'Only PNG or JPG allowed.';
+    fileInput.value = '';
+    return;
+  }
+  if (f.size > 3 * 1024 * 1024) {
+    errEl.innerText = 'File too large. Max 3MB.';
+    fileInput.value = '';
+    return;
+  }
+  userFile = f;
+  const reader = new FileReader();
+  reader.onload = e => {
+    userImg.src = e.target.result;
+    userImg.onload = () => {
+      userImgLoaded = true;
+      // show small thumbnail
+      thumbPreview.innerHTML = '';
+      const imgEl = document.createElement('img');
+      imgEl.src = userImg.src;
+      imgEl.className = 'thumb';
+      thumbPreview.appendChild(imgEl);
+      draw();
+      checkReady();
+    }
+  };
+  reader.readAsDataURL(f);
+});
+
+// redraw on control change
+[scaleEl, moveXEl, moveYEl, opacityEl].forEach(el => {
+  el.addEventListener('input', draw);
+});
+
+// enable submit when terms checked and image loaded and name/phone provided
+function checkReady() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  submitBtn.disabled = !(userImgLoaded && terms.checked && name && phone);
+}
+
+document.getElementById('name').addEventListener('input', checkReady);
+document.getElementById('phone').addEventListener('input', checkReady);
+terms.addEventListener('change', checkReady);
+
+// submit action
+submitBtn.addEventListener('click', async () => {
+  submitBtn.disabled = true;
+  setStatus('Uploading...');
+
+  // prepare form data
+  const formData = new FormData();
+  formData.append('design', userFile); // original file
+  // attach current canvas as preview (dataURL -> blob)
+  const previewBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+  formData.append('preview', previewBlob, 'preview.png');
+
+  // other form fields
+  formData.append('name', document.getElementById('name').value);
+  formData.append('phone', document.getElementById('phone').value);
+  formData.append('email', document.getElementById('email').value);
+  formData.append('size', document.getElementById('size').value);
+  formData.append('color', document.getElementById('color').value);
+  formData.append('material', document.getElementById('material').value);
+  formData.append('qty', document.getElementById('qty').value);
+  formData.append('notes', document.getElementById('notes').value);
+
+  try {
+    const resp = await fetch('/api/customize', {
+      method: 'POST',
+      body: formData
+    });
+    if (!resp.ok) {
+      const txt = await resp.text();
+      setStatus('Server error: ' + txt, true);
+      submitBtn.disabled = false;
+      return;
+    }
+    const data = await resp.json();
+    setStatus('Order placed! Order ID: ' + data.orderId);
+    // optionally redirect to order confirmation page
+  } catch (err) {
+    setStatus('Upload failed: ' + err.message, true);
+    submitBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
