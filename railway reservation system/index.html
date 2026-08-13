@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> RAILWAY RESERVATION SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id ="survey-form">
+   <h1 id="title">Railway Reservation Form</h1>
+
+<h2 id="description">
+    Please ensure all the details given below are correct.
+</h2>
+
+    <!--  the actual form starts here-->
+
+    <form >
+        <div class="col-auto">
+                <label id=name-label for="name">Name</label>
+                <input type="text" name="name" id="name" placeholder="Enter your name" required>
+
+                <label id="name-label" for="Last name"> Last name</label>
+                <input type="text" name="lname" id="name" placeholder="Enter your last name" required>
+
+                <label id="number-label" for="age">age</label>
+                <input type="number" name="Age" id="number" placeholder="Age" required>
+<!-- the selection -->
+<label>Gender</label>
+
+<div class="radio-group">
+    <label><input type="radio" name="gender"> Male</label>
+    <label><input type="radio" name="gender"> Female</label>
+    <label><input type="radio" name="gender"> Other</label>
+</div>
+
+                    <label id="fname" for="name"> Fathers Name</label>
+                    <input type="text" placeholder="Enter fathers Name" name="ffname" required>
+
+                    <label for="name" id="mname"> Mothers Name </label>
+                    <input type="text" placeholder="Enter Mothers Name" name="mname" required>
+
+                    <label id=email-label for="email">Email</label>
+                    <input type="email" name="email" id="email" placeholder="Enter your Email" required>
+
+                    <label id=number-label for="number">Number</label>
+                    <input type="number" name="phnum" id="number" placeholder="Enter your number" required>
+<!-- the dropodown -->
+
+                    <label>Which class do you prefer</label>
+                    <select id="dropdown" name="class" class="dropdown">
+                        <option disabled value>Select an option</option>
+                        <option value="General Class">General class</option>
+                        <option value="First Class">First Class</option>
+                        <option value="Second Class">Second Class</option>
+                        <option value="AC Tier 1">AC Tier 1</option>
+                        <option value="AC Tier 2">AC tier 2</option>
+                        <option value="AC Tier 3">AC tier 3</option>
+                    </select> 
+
+                    <label>Train Number and Name</label>
+                    <input type="text" name="train" id="train" placeholder="Enter Train Details" required>
+
+                    <label>Station from</label>
+                    <input type="text" name="station" id="station" placeholder="Enter The Station" required>
+
+                    <label>To</label>
+                    <input type="text" name="Des" id="Des" placeholder="Enter your Destination" required>
+
+                    <label>Seat number</label>
+                    <label>Date of Journey</label>
+<input type="date" name="Jday">
+
+                    <label> Select Birth </label>
+                    <select name="Birth" id="dropdown" class="dropdown">
+                        <option disabled value> Select an option</option>
+                        <option value="Lower Birth">Lower Birth</option>
+                        <option value="Middle Birth">Middle Birth</option>
+                        <option value="Upper Birth">Upper Birth</option>
+                    </select>
+
+                    <label for="comments">Any Suggestions to Improve Rilway Maintanence?</label>
+                    <textarea id="comments" class="input-field" style="height:100px;resize:vertical;" name="comment"
+                        placeholder="Enter your sugestion here..."></textarea>
+
+                    <button id="submit" type="submit">Submit</button>
+
+            
+            </div>
+            
+
+        
+    </form>
+</div>
+</body>
+
+</html>

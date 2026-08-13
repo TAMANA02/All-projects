@@ -1,0 +1,157 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    background:linear-gradient(135deg,#0f4c81,#1e88e5,#42a5f5);
+}
+
+#survey-form{
+    width:100%;
+    max-width:800px;
+    background:rgba(255,255,255,0.95);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.25);
+}
+
+#title{
+    text-align:center;
+    color:#0f4c81;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+#description{
+    text-align:center;
+    color:#555;
+    margin-bottom:30px;
+}
+
+#description h2{
+    font-size:18px;
+    font-weight:500;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#333;
+    font-size:15px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px 15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+    transition:0.3s;
+    outline:none;
+    background:#fafafa;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#67d7b2;
+    box-shadow:0 0 8px rgba(30,136,229,0.3);
+    background:#fff;
+}
+
+textarea{
+    min-height:120px;
+}
+
+.radio-group{
+    display:flex;
+    gap:25px;
+    margin-top:8px;
+}
+
+.radio-group label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+input[type="radio"]{
+    width:auto;
+    accent-color:#1e88e5;
+}
+
+input[type="date"]{
+    cursor:pointer;
+}
+
+button{
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#1565c0,#42a5f5);
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+.col-auto{
+    display:flex;
+    flex-direction:column;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    #survey-form{
+        padding:25px;
+    }
+
+    #title{
+        font-size:28px;
+    }
+
+    #description h2{
+        font-size:16px;
+    }
+
+    .radio-group{
+        flex-direction:column;
+        gap:10px;
+    }
+
+}
